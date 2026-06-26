@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: forex-vip-signal-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    envVars:
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: TWELVE_DATA_KEY
+        sync: false
+      - key: RENDER_URL
+        sync: false
